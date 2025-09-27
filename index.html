@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Amor ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .moon {
+            position: fixed;
+            top: 10%;
+            right: 10%;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle at 30% 30%, #fff, #e6e6e6, #ccc);
+            border-radius: 50%;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+            z-index: 2;
+            animation: moonGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes moonGlow {
+            0% { box-shadow: 0 0 30px rgba(255, 255, 255, 0.3); }
+            100% { box-shadow: 0 0 60px rgba(255, 255, 255, 0.6); }
+        }
+
+        .little-prince {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 60px;
+            height: 80px;
+            z-index: 3;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .prince-body {
+            width: 20px;
+            height: 30px;
+            background: #4a90e2;
+            margin: 0 auto;
+            border-radius: 10px;
+        }
+
+        .prince-head {
+            width: 25px;
+            height: 25px;
+            background: #fdbcb4;
+            border-radius: 50%;
+            margin: 0 auto 5px;
+            position: relative;
+        }
+
+        .prince-hair {
+            position: absolute;
+            top: -5px;
+            left: 5px;
+            width: 15px;
+            height: 10px;
+            background: #ffd700;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .prince-cape {
+            position: absolute;
+            top: 25px;
+            left: -5px;
+            width: 30px;
+            height: 20px;
+            background: #ff6b6b;
+            border-radius: 0 0 15px 15px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .rose {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 40px;
+            height: 60px;
+            z-index: 3;
+        }
+
+        .rose-flower {
+            width: 25px;
+            height: 25px;
+            background: radial-gradient(circle, #ff69b4, #ff1493);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            margin: 0 auto;
+            animation: roseBloom 3s ease-in-out infinite alternate;
+        }
+
+        .rose-stem {
+            width: 3px;
+            height: 35px;
+            background: #228b22;
+            margin: 0 auto;
+        }
+
+        @keyframes roseBloom {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 4;
+            padding: 20px;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .message-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            max-width: 90%;
+            width: 350px;
+            transform: scale(0);
+            animation: cardAppear 1s ease-out 0.5s forwards;
+        }
+
+        @keyframes cardAppear {
+            0% { transform: scale(0) rotate(10deg); opacity: 0; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .heart {
+            font-size: 40px;
+            color: #ff1493;
+            animation: heartBeat 1.5s ease-in-out infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 24px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .love-message {
+            color: #34495e;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+
+        .signature {
+            color: #e74c3c;
+            font-weight: bold;
+            font-size: 18px;
+            margin-top: 20px;
+        }
+
+        .firework {
+            position: fixed;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .firework-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+        }
+
+        .celebrate-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ffa500);
+            border: none;
+            color: white;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .celebrate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.6);
+        }
+
+        .planet {
+            position: fixed;
+            top: 60%;
+            left: 5%;
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle at 30% 30%, #8B4513, #A0522D);
+            border-radius: 50%;
+            z-index: 2;
+            animation: planetRotate 20s linear infinite;
+        }
+
+        @keyframes planetRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .shooting-star {
+            position: fixed;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            z-index: 2;
+            animation: shoot 3s linear infinite;
+        }
+
+        @keyframes shoot {
+            0% {
+                transform: translateX(-100px) translateY(-100px);
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(100vw) translateY(100vh);
+                opacity: 0;
+            }
+        }
+
+        .love-quote {
+            position: fixed;
+            top: 70%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-style: italic;
+            color: #2c3e50;
+            max-width: 80%;
+            text-align: center;
+            z-index: 3;
+            opacity: 0;
+            animation: quoteAppear 2s ease-in-out 3s forwards;
+        }
+
+        @keyframes quoteAppear {
+            0% { opacity: 0; transform: translateX(-50%) translateY(20px); }
+            100% { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+
+        .love-finale {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .finale-active {
+            opacity: 1;
+            animation: finaleAppear 2s ease-in-out forwards;
+        }
+
+        @keyframes finaleAppear {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        .finale-hearts-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 0 5%;
+            margin-bottom: 30px;
+        }
+
+        .finale-heart {
+            font-size: 120px;
+            animation: heartPulse 2s ease-in-out infinite alternate;
+            transform: scale(0);
+        }
+
+        .finale-heart.red {
+            color: #ff1493;
+            animation: heartAppearLeft 1.5s ease-out 0.5s forwards, heartPulse 2s ease-in-out 2s infinite alternate;
+        }
+
+        .finale-heart.black {
+            color: #2c2c2c;
+            animation: heartAppearRight 1.5s ease-out 1s forwards, heartPulse 2s ease-in-out 2.5s infinite alternate;
+        }
+
+        @keyframes heartAppearLeft {
+            0% { 
+                transform: translateX(-200px) scale(0) rotate(-180deg); 
+                opacity: 0; 
+            }
+            100% { 
+                transform: translateX(0) scale(1) rotate(0deg); 
+                opacity: 1; 
+            }
+        }
+
+        @keyframes heartAppearRight {
+            0% { 
+                transform: translateX(200px) scale(0) rotate(180deg); 
+                opacity: 0; 
+            }
+            100% { 
+                transform: translateX(0) scale(1) rotate(0deg); 
+                opacity: 1; 
+            }
+        }
+
+        @keyframes heartPulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        .finale-moon {
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle at 30% 30%, #fff, #e6e6e6, #ccc);
+            border-radius: 50%;
+            box-shadow: 0 0 50px rgba(255, 255, 255, 0.8);
+            transform: scale(0);
+            animation: moonAppearCenter 1.5s ease-out 1.5s forwards, moonGlowFinale 3s ease-in-out 3s infinite alternate;
+        }
+
+        @keyframes moonAppearCenter {
+            0% { 
+                transform: translateY(-100px) scale(0); 
+                opacity: 0; 
+            }
+            100% { 
+                transform: translateY(0) scale(1); 
+                opacity: 1; 
+            }
+        }
+
+        @keyframes moonGlowFinale {
+            0% { box-shadow: 0 0 50px rgba(255, 255, 255, 0.8); }
+            100% { box-shadow: 0 0 100px rgba(255, 255, 255, 1); }
+        }
+
+        .finale-message {
+            font-size: 48px;
+            color: #ff1493;
+            font-weight: bold;
+            text-shadow: 0 0 20px rgba(255, 20, 147, 0.8);
+            margin-top: 40px;
+            transform: scale(0);
+            animation: messageAppear 2s ease-out 2.5s forwards, messageGlow 2s ease-in-out 4.5s infinite alternate;
+        }
+
+        @keyframes messageAppear {
+            0% { 
+                transform: scale(0) rotateY(180deg); 
+                opacity: 0; 
+            }
+            50% {
+                transform: scale(1.2) rotateY(90deg); 
+                opacity: 0.5; 
+            }
+            100% { 
+                transform: scale(1) rotateY(0deg); 
+                opacity: 1; 
+            }
+        }
+
+        @keyframes messageGlow {
+            0% { 
+                text-shadow: 0 0 20px rgba(255, 20, 147, 0.8);
+                color: #ff1493;
+            }
+            100% { 
+                text-shadow: 0 0 40px rgba(255, 20, 147, 1), 0 0 60px rgba(255, 255, 255, 0.5);
+                color: #ff69b4;
+            }
+        }
+
+        .finale-sparkles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .sparkle {
+            position: absolute;
+            color: #ffd700;
+            font-size: 20px;
+            animation: sparkleFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes sparkleFloat {
+            0%, 100% { 
+                transform: translateY(0) rotate(0deg); 
+                opacity: 0.7; 
+            }
+            50% { 
+                transform: translateY(-20px) rotate(180deg); 
+                opacity: 1; 
+            }
+        }
+
+        .close-finale-btn {
+            position: absolute;
+            bottom: 30px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            backdrop-filter: blur(10px);
+            opacity: 0;
+            animation: buttonAppear 1s ease-out 5s forwards;
+        }
+
+        @keyframes buttonAppear {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .close-finale-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 480px) {
+            .finale-heart { font-size: 80px; }
+            .finale-moon { width: 70px; height: 70px; }
+            .finale-message { font-size: 32px; }
+            .finale-hearts-container { padding: 0 2%; }
+        }
+
+        @media (max-width: 480px) {
+            .moon { width: 60px; height: 60px; top: 5%; right: 5%; }
+            .message-card { width: 95%; padding: 25px; }
+            h1 { font-size: 22px; }
+            .love-message { font-size: 15px; }
+            .little-prince { width: 50px; height: 70px; }
+            .planet { width: 40px; height: 40px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Estrellas -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Luna -->
+    <div class="moon"></div>
+
+    <!-- Planeta del Principito -->
+    <div class="planet"></div>
+
+    <!-- Personajes del Principito -->
+    <div class="little-prince">
+        <div class="prince-cape"></div>
+        <div class="prince-head">
+            <div class="prince-hair"></div>
+        </div>
+        <div class="prince-body"></div>
+    </div>
+
+    <!-- Rosa -->
+    <div class="rose">
+        <div class="rose-flower"></div>
+        <div class="rose-stem"></div>
+    </div>
+
+    <!-- Estrella fugaz -->
+    <div class="shooting-star"></div>
+
+    <!-- Mensaje principal -->
+    <div class="container">
+        <div class="message-card">
+            <div class="heart">💕</div>
+            <h1>Para Mi Reina</h1>
+            <div class="love-message">
+                Como el Principito encontró su rosa entre miles, yo te encontré a ti entre millones. 
+                Eres mi universo, mi luna que ilumina mis noches más oscuras, mi estrella que guía mi camino.
+                <br><br>
+                Cada día contigo es una nueva aventura en nuestro pequeño planeta del amor. 
+                Tu sonrisa es más brillante que todas las estrellas juntas.
+                <br><br>
+                Te amo más allá de las palabras, más profundo que el océano, más alto que el cielo que compartimos cada noche.
+            </div>
+            <button class="celebrate-btn" onclick="launchFireworks()">
+                ¡Celebremos Nuestro Amor! 🎆
+            </button>
+            <div class="signature">
+                Con todo mi amor,<br>
+                Tu esposo que te ama infinitamente ❤️
+            </div>
+        </div>
+    </div>
+
+    <!-- Cita del Principito -->
+    <div class="love-quote">
+        "Se ve claramente sólo con el corazón. Lo esencial es invisible a los ojos"<br>
+        - El Principito
+    </div>
+
+    <!-- Escena final de amor -->
+    <div class="love-finale" id="loveFinale">
+        <div class="finale-sparkles" id="finaleSparkles"></div>
+        <div class="finale-hearts-container">
+            <div class="finale-heart red">❤️</div>
+            <div class="finale-moon"></div>
+            <div class="finale-heart black">🖤</div>
+        </div>
+        <div class="finale-message">TE AMO</div>
+        <button class="close-finale-btn" onclick="closeFinale()">Continuar ✨</button>
+    </div>
+
+    <script>
+        // Crear estrellas
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const numberOfStars = 100;
+            
+            for (let i = 0; i < numberOfStars; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Función para crear fuegos artificiales
+        function launchFireworks() {
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#feca57', '#ff9ff3', '#54a0ff', '#ff7675', '#fd79a8', '#6c5ce7', '#a29bfe', '#00b894', '#00cec9'];
+            
+            // Crear muchos más fuegos artificiales que llenen la pantalla
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    createFirework();
+                }, i * 150); // Menor intervalo para más densidad
+            }
+            
+            // Segunda oleada de fuegos artificiales
+            setTimeout(() => {
+                for (let i = 0; i < 15; i++) {
+                    setTimeout(() => {
+                        createFirework();
+                    }, i * 100);
+                }
+            }, 2000);
+            
+            // Tercera oleada final
+            setTimeout(() => {
+                for (let i = 0; i < 10; i++) {
+                    setTimeout(() => {
+                        createFirework();
+                    }, i * 200);
+                }
+            }, 4000);
+            
+            // Mostrar escena final después de los fuegos artificiales
+            setTimeout(() => {
+                showLoveFinale();
+            }, 7000); // 7 segundos después del inicio de los fuegos artificiales
+        }
+
+        function showLoveFinale() {
+            const finale = document.getElementById('loveFinale');
+            finale.classList.add('finale-active');
+            finale.style.pointerEvents = 'all';
+            
+            // Crear brillos/sparkles
+            createFinaleSparkles();
+        }
+
+        function createFinaleSparkles() {
+            const sparklesContainer = document.getElementById('finaleSparkles');
+            const sparkleSymbols = ['✨', '⭐', '💫', '🌟', '💖', '💕'];
+            
+            for (let i = 0; i < 20; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.textContent = sparkleSymbols[Math.floor(Math.random() * sparkleSymbols.length)];
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 3 + 's';
+                sparklesContainer.appendChild(sparkle);
+            }
+        }
+
+        function closeFinale() {
+            const finale = document.getElementById('loveFinale');
+            finale.style.animation = 'finaleAppear 1s ease-in-out reverse forwards';
+            setTimeout(() => {
+                finale.classList.remove('finale-active');
+                finale.style.pointerEvents = 'none';
+                finale.style.animation = '';
+                // Limpiar sparkles
+                document.getElementById('finaleSparkles').innerHTML = '';
+            }, 1000);
+        }
+
+        function createFirework() {
+            const firework = document.createElement('div');
+            firework.className = 'firework';
+            
+            // Posiciones más variadas para llenar toda la pantalla
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * (window.innerHeight * 0.8) + 50; // Usar más espacio vertical
+            
+            firework.style.left = x + 'px';
+            firework.style.top = y + 'px';
+            
+            document.body.appendChild(firework);
+            
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#feca57', '#ff9ff3', '#54a0ff', '#ff7675', '#fd79a8', '#6c5ce7', '#a29bfe', '#00b894', '#00cec9'];
+            const particleCount = 25; // Más partículas por fuego artificial
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'firework-particle';
+                particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Hacer partículas un poco más grandes para mejor visibilidad
+                const size = 3 + Math.random() * 3;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                
+                const angle = (i / particleCount) * 2 * Math.PI;
+                const velocity = 60 + Math.random() * 80; // Mayor velocidad
+                const distance = 120 + Math.random() * 120; // Mayor distancia
+                
+                particle.style.left = '50%';
+                particle.style.top = '50%';
+                
+                firework.appendChild(particle);
+                
+                particle.animate([
+                    { transform: 'translate(-50%, -50%)', opacity: 1 },
+                    { 
+                        transform: `translate(${Math.cos(angle) * distance - 50}%, ${Math.sin(angle) * distance - 50}%)`, 
+                        opacity: 0 
+                    }
+                ], {
+                    duration: 1200 + Math.random() * 1500, // Duración más larga
+                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                });
+            }
+            
+            setTimeout(() => {
+                if (document.body.contains(firework)) {
+                    document.body.removeChild(firework);
+                }
+            }, 3000); // Tiempo más largo antes de limpiar
+        }
+
+        // Efecto de particulas al hacer click
+        document.addEventListener('click', function(e) {
+            if (e.target.tagName !== 'BUTTON') {
+                createHeartParticles(e.clientX, e.clientY);
+            }
+        });
+
+        function createHeartParticles(x, y) {
+            const hearts = ['💕', '💖', '✨', '🌟'];
+            for (let i = 0; i < 3; i++) {
+                const heart = document.createElement('div');
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.position = 'fixed';
+                heart.style.left = x + 'px';
+                heart.style.top = y + 'px';
+                heart.style.pointerEvents = 'none';
+                heart.style.zIndex = '1000';
+                heart.style.fontSize = '20px';
+                
+                document.body.appendChild(heart);
+                
+                heart.animate([
+                    { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+                    { 
+                        transform: `translate(${(Math.random() - 0.5) * 100}px, -50px) scale(0.5)`, 
+                        opacity: 0 
+                    }
+                ], {
+                    duration: 1500,
+                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                });
+                
+                setTimeout(() => {
+                    if (document.body.contains(heart)) {
+                        document.body.removeChild(heart);
+                    }
+                }, 1500);
+            }
+        }
+
+        // Inicializar
+        createStars();
+        
+        // Fuegos artificiales automáticos cada 10 segundos
+        setInterval(launchFireworks, 10000);
+        
+        // Crear más estrellas fugaces
+        setInterval(() => {
+            if (Math.random() > 0.7) {
+                const shootingStar = document.createElement('div');
+                shootingStar.className = 'shooting-star';
+                shootingStar.style.top = Math.random() * 50 + '%';
+                shootingStar.style.left = '-10px';
+                document.body.appendChild(shootingStar);
+                
+                setTimeout(() => {
+                    if (document.body.contains(shootingStar)) {
+                        document.body.removeChild(shootingStar);
+                    }
+                }, 3000);
+            }
+        }, 4000);
+
+        // Música de fondo (opcional)
+        document.addEventListener('click', function() {
+            // Aquí podrías agregar un elemento de audio si lo deseas
+        }, { once: true });
+    </script>
+</body>
+</html>
